@@ -1,7 +1,7 @@
 package com.serilum.enchantmentlevelcapindicator;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.enchantmentlevelcapindicator.neoforge.config.IntegrateNeoForgeConfig;
 import com.serilum.enchantmentlevelcapindicator.util.Reference;
 import net.neoforged.bus.api.IEventBus;

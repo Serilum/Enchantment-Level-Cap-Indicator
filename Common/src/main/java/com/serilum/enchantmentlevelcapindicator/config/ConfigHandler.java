@@ -1,6 +1,6 @@
 package com.serilum.enchantmentlevelcapindicator.config;
 
-import com.natamus.collective.config.DuskConfig;
+import com.serilum.collective.config.DuskConfig;
 import com.serilum.enchantmentlevelcapindicator.util.Reference;
 
 import java.util.Arrays;

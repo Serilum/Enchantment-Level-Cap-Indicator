@@ -1,8 +1,8 @@
 package com.serilum.enchantmentlevelcapindicator.util;
 
 import com.mojang.datafixers.util.Pair;
-import com.natamus.collective.functions.ColourFunctions;
-import com.natamus.collective.functions.NumberFunctions;
+import com.serilum.collective.functions.ColourFunctions;
+import com.serilum.collective.functions.NumberFunctions;
 import com.serilum.enchantmentlevelcapindicator.config.ConfigHandler;
 import net.minecraft.ChatFormatting;
 import net.minecraft.IdentifierException;
