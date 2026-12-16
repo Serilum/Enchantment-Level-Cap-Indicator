@@ -12,6 +12,10 @@ public class ConfigHandler extends DuskConfig {
 
 	@Entry public static String maxLevelSymbol = "⭐";
 	@Entry(min = 0, max = 15) public static int maxLevelSymbolColourIndex = 6;
+	@Entry public static String aboveMaxLevelSymbol = "⭐";
+	@Entry(min = 0, max = 15) public static int aboveMaxLevelSymbolColourIndex = 13;
+	@Entry public static boolean showSymbolOnSingleLevelEnchantments = true;
+	@Entry public static boolean showSymbolOnCurses = true;
 
 	public static void initConfig() {
 		configMetaData.put("maxLevelSymbol", Arrays.asList(
@@ -19,6 +23,18 @@ public class ConfigHandler extends DuskConfig {
 		));
 		configMetaData.put("maxLevelSymbolColourIndex", Arrays.asList(
 			"The colour index value used for the max level symbol. Possible values; 0: black, 1: dark_blue, 2: dark_green, 3: dark_aqua, 4: dark_red, 5: dark_purple, 6: gold, 7: gray, 8: dark_gray, 9: blue, 10: green, 11: aqua, 12: red, 13: light_purple, 14: yellow, 15: white"
+		));
+		configMetaData.put("aboveMaxLevelSymbol", Arrays.asList(
+			"The symbol used when an enchantment is above its maximum level."
+		));
+		configMetaData.put("aboveMaxLevelSymbolColourIndex", Arrays.asList(
+			"The colour index value used for the above max level symbol. Uses the same values as maxLevelSymbolColourIndex, by default 13: light_purple."
+		));
+		configMetaData.put("showSymbolOnSingleLevelEnchantments", Arrays.asList(
+			"Whether the max level symbol is shown on enchantments with only one level, such as Mending."
+		));
+		configMetaData.put("showSymbolOnCurses", Arrays.asList(
+			"Whether the symbol is shown on curses."
 		));
 
 		DuskConfig.init(Reference.NAME, Reference.MOD_ID, ConfigHandler.class);
