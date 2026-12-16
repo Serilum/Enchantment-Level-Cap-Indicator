@@ -1,63 +1,52 @@
 package com.serilum.enchantmentlevelcapindicator.util;
 
-import com.mojang.datafixers.util.Pair;
 import com.serilum.collective.functions.ColourFunctions;
-import com.serilum.collective.functions.NumberFunctions;
 import com.serilum.enchantmentlevelcapindicator.config.ConfigHandler;
 import net.minecraft.ChatFormatting;
-import net.minecraft.IdentifierException;
-import net.minecraft.core.Registry;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.world.item.enchantment.Enchantment;
 
 import org.jetbrains.annotations.Nullable;
 
 public class Util {
-	public static @Nullable Pair<Enchantment, Integer> parseRawComponentText(Component component, Registry<Enchantment> enchantmentRegistry) {
-		return parseRawComponentText(component.toString(), enchantmentRegistry);
-	}
-	public static @Nullable Pair<Enchantment, Integer> parseRawComponentText(String rawText, Registry<Enchantment> enchantmentRegistry) {
-		String[] rawEnchSpl = rawText.split("enchantment.");
-		if (rawEnchSpl.length < 2) {
+	public static @Nullable Component getLevelSymbol(Holder<Enchantment> enchantmentHolder, int level) {
+		int maxLevel = enchantmentHolder.value().getMaxLevel();
+		if (level < maxLevel) {
 			return null;
 		}
 
-		String rawEnchantment = rawEnchSpl[1].split("'")[0];
-
-		Identifier enchantmentIdentifier;
-		try {
-			enchantmentIdentifier = Identifier.parse(rawEnchantment.replace(".", ":"));
-		}
-		catch (IdentifierException ex) {
+		if (!shouldShowSymbol(enchantmentHolder, level)) {
 			return null;
 		}
 
-		int level = 1;
-		if (rawEnchSpl.length > 2) {
-			String rawEnchantmentLevel = rawEnchSpl[2].split("'")[0].replace("level.", "");
-
-			if (!NumberFunctions.isNumeric(rawEnchantmentLevel)) {
-				return null;
-			}
-
-			level = Integer.parseInt(rawEnchantmentLevel);
+		if (level > maxLevel) {
+			return getSymbolComponent(ConfigHandler.aboveMaxLevelSymbol, ConfigHandler.aboveMaxLevelSymbolColourIndex);
 		}
 
-		Enchantment enchantment = enchantmentRegistry.getValue(enchantmentIdentifier);
-		if (enchantment == null) {
-			return null;
-		}
-
-		return Pair.of(enchantment, level);
+		return getSymbolComponent(ConfigHandler.maxLevelSymbol, ConfigHandler.maxLevelSymbolColourIndex);
 	}
 
-	public static Component getStarComponent() {
-		ChatFormatting symbolColour = ColourFunctions.getById(ConfigHandler.maxLevelSymbolColourIndex);
+	public static boolean shouldShowSymbol(Holder<Enchantment> enchantmentHolder, int level) {
+		if (!ConfigHandler.showSymbolOnCurses && enchantmentHolder.is(EnchantmentTags.CURSE)) {
+			return false;
+		}
+
+		boolean isSingleLevelAtMax = enchantmentHolder.value().getMaxLevel() == 1 && level == 1;
+		if (!ConfigHandler.showSymbolOnSingleLevelEnchantments && isSingleLevelAtMax) {
+			return false;
+		}
+
+		return true;
+	}
+
+	public static Component getSymbolComponent(String symbol, int colourIndex) {
+		ChatFormatting symbolColour = ColourFunctions.getById(colourIndex);
 		if (symbolColour == null) {
 			symbolColour = ChatFormatting.GOLD;
 		}
 
-		return Component.literal(" " + ConfigHandler.maxLevelSymbol).withStyle(symbolColour);
+		return Component.literal(" " + symbol).withStyle(symbolColour);
 	}
 }

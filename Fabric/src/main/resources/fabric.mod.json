@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "enchantmentlevelcapindicator",
-  "version": "1.3",
+  "version": "2.0",
 
   "name": "Enchantment Level Cap Indicator",
   "description": "Displays a symbol next to enchantment levels in item tooltips to indicate the maximum possible level.",
@@ -26,7 +26,7 @@
     "fabric-api": "*",
     "minecraft": ">=26.4",
     "java": ">=25",
-    "collective": ">=8.92"
+    "collective": ">=9.1"
   },
 
   "custom": {
