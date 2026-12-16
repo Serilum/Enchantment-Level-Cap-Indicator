@@ -4,7 +4,7 @@
   "package": "com.serilum.enchantmentlevelcapindicator.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "ItemStackMixin"
+    "EnchantmentMixin"
   ],
   "client": [
     "EnchantmentScreenMixin"
